@@ -1,6 +1,6 @@
 # Event Streaming Articles
 
-These four articles follow the same fictional company, Grow Co., and build on each other in order. Each one assumes you've read the ones before it, so read them in this sequence:
+These five articles follow the same fictional company, Grow Co., and build on each other in order. Each one assumes you've read the ones before it, so read them in this sequence:
 
 1. **[The Messaging Toolbox: How SaaS Platforms Evolve From REST to Realtime](messaging-architectures-evolution.md)**
    Walks through Grow Co.'s growth from a plain REST API to a system that also needs queues, pub/sub, and realtime streaming (SSE/WebSockets) — each pattern introduced only when a genuinely new kind of problem shows up. Establishes the core framing used by the other two: four patterns, four different questions, none of them replacing the others.
@@ -13,3 +13,6 @@ These four articles follow the same fictional company, Grow Co., and build on ea
 
 4. **[Schemas as Code: Managing the Contract Before It's Broken](schemas-as-code.md)**
    Turns to the process around the schema itself — how it's proposed, reviewed, and evolved once a second team depends on it. Covers keeping schemas version-controlled and compatibility-checked in CI, and argues for splitting the generic, CloudEvents-style envelope (event ID, type, timestamp, correlation ID) from a fully specific, registry-governed payload, rather than trying to build one generic schema that does both jobs.
+
+5. **[Fast Events, Slow Work: Bridging Pub/Sub to Long-Running Tasks](bridging-events-to-long-running-work.md)**
+   Addresses what the earlier articles quietly assume away: that reacting to an event is fast. Walks through why handling slow work inline in a Kafka consumer causes lag and rebalances, why a shared library between the event and task-queue SDKs just relocates the coupling, and argues for small, standalone bridge components — one per event-to-task mapping, source centralized for visibility, deployed independently so nothing has to import them at runtime.
