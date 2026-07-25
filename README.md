@@ -1,12 +1,22 @@
-# Architects Toolkit
+# Architect's Notebook
 
-Articles and notes on software architecture, with future tooling for service catalog generation and repository dependency graphing.
+Articles and notes on software architecture — opinions, trade-offs, and decision records.
 
 ## Layout
 
 - `articles/` — long-form articles, organized by topic
-- `catalog/` — planned: service catalog generation tooling
-- `scripts/` — planned: repository dependency graphing tooling
+- `scripts/` — small utilities for maintaining this repo
+
+## Scripts
+
+### `scripts/md-to-pdf.sh`
+
+Converts one or more markdown articles to PDF. Requires [pandoc](https://pandoc.org/installing.html) and a PDF engine (e.g. a LaTeX distribution such as MacTeX/BasicTeX, or wkhtmltopdf).
+
+```
+scripts/md-to-pdf.sh articles/event-streaming/schemas-as-code.md
+scripts/md-to-pdf.sh articles/event-streaming/*.md
+```
 
 ## Articles
 
